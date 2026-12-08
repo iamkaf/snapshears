@@ -5,9 +5,6 @@ import com.iamkaf.konfig.api.v1.ConfigValue;
 import com.iamkaf.snapshears.Constants;
 import com.iamkaf.snapshears.config.ShearsConfig;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -41,24 +38,24 @@ public final class SnapShearsDebugCommands {
 
     private static void settings(LiteralArgumentBuilder<CommandSourceStack> parent, boolean persist) {
         parent.then(Commands.literal("radius")
-                .then(Commands.argument("value", IntegerArgumentType.integer(0, 16))
+                .then(Commands.argument("value", CommandArguments.integer(0, 16))
                         .executes(context -> {
-                            return change(context, persist, ShearsConfig.RADIUS, IntegerArgumentType.getInteger(context, "value"));
+                            return change(context, persist, ShearsConfig.RADIUS, CommandArguments.getInteger(context, "value"));
                         })));
         parent.then(Commands.literal("bonus_wool")
-                .then(Commands.argument("value", IntegerArgumentType.integer(0, 3))
+                .then(Commands.argument("value", CommandArguments.integer(0, 3))
                         .executes(context -> {
-                            return change(context, persist, ShearsConfig.BONUS_WOOL, IntegerArgumentType.getInteger(context, "value"));
+                            return change(context, persist, ShearsConfig.BONUS_WOOL, CommandArguments.getInteger(context, "value"));
                         })));
         parent.then(Commands.literal("only_same_color")
-                .then(Commands.argument("value", BoolArgumentType.bool())
+                .then(Commands.argument("value", CommandArguments.bool())
                         .executes(context -> {
-                            return change(context, persist, ShearsConfig.ONLY_SAME_COLOR, BoolArgumentType.getBool(context, "value"));
+                            return change(context, persist, ShearsConfig.ONLY_SAME_COLOR, CommandArguments.getBool(context, "value"));
                         })));
         parent.then(Commands.literal("shears")
-                .then(Commands.argument("entries", StringArgumentType.greedyString())
+                .then(Commands.argument("entries", CommandArguments.greedyString())
                         .executes(context -> {
-                            String raw = StringArgumentType.getString(context, "entries").trim();
+                            String raw = CommandArguments.getString(context, "entries").trim();
                             List<String> entries = raw.isEmpty()
                                     ? List.of()
                                     : Arrays.stream(raw.split(",")).map(String::trim).toList();
