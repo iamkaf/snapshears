@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 See the full changelog at https://github.com/iamkaf/snapshears
 
+## 5.5.0
+
+### Added
+
+- Added Forge support for Minecraft 26.4.
+
 ## 5.4.0
 
 ### Changed
