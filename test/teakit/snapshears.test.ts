@@ -264,10 +264,10 @@ async function waitForConfig(ctx: TeaKitTestContext, expected: string) {
 async function prepare(ctx: TeaKitTestContext, sheep: readonly SheepSpec[], resetConfig = true) {
   await cleanup(ctx, resetConfig);
   await ctx.commands.batch([
-    "/gamemode survival @s",
-    "/tp @s 0.5 70 0.5",
     "/fill -4 69 -2 18 69 8 minecraft:stone replace",
     "/fill -4 70 -2 18 74 8 minecraft:air replace",
+    "/tp @s 0.5 70 0.5",
+    "/gamemode survival @s",
     "/item replace entity @s weapon.mainhand with minecraft:shears",
     ...sheep.map((spec) => {
       const nbt = [`NoAI:1b`, `Color:${spec.color ?? WHITE}b`];
